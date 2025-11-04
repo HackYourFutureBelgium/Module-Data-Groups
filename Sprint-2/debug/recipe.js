@@ -10,6 +10,5 @@ const recipe = {
   ingredients: ["olive oil", "tomatoes", "salt", "pepper"],
 };
 
-console.log(`${recipe.title} serves ${recipe.serves}
-  ingredients:
-${recipe}`);
+console.log(`${recipe.title}\nserves ${recipe.serves}\ningredients:
+${recipe.ingredients.join("\n")}`);
