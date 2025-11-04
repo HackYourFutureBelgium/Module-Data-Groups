@@ -23,12 +23,12 @@ Second iteration: { 'US': 'USD' } becomes { 'US': 'USD', 'CA': 'CAD' }
  */
 
 // Example usage
-const countryCurrencyPairs = [
+/* const countryCurrencyPairs = [
   ["US", "USD"],
   ["CA", "CAD"],
 ];
 const currencyLookup = createLookup(countryCurrencyPairs);
-console.log(currencyLookup);
+console.log(currencyLookup); */
 // Output: { 'US': 'USD', 'CA': 'CAD' }
 
 module.exports = createLookup;

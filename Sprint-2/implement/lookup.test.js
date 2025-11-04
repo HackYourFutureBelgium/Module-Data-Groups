@@ -1,9 +1,20 @@
 const createLookup = require("./lookup.js");
 
-test.todo("creates a country currency code lookup for multiple codes");
+// test.todo("creates a country currency code lookup for multiple codes");
 
-/*
+test("From an array of arrays representing country code and currency code pairs, return an object where the keys are the country codes and the values are the corresponding currency codes", () => {
+  expect(
+    createLookup([
+      ["US", "USD"],
+      ["CA", "CAD"],
+    ])
+  ).toEqual({
+    US: "USD",
+    CA: "CAD",
+  });
+});
 
+/* 
 Create a lookup object of key value pairs from an array of code pairs
 
 Acceptance Criteria:
@@ -32,4 +43,4 @@ It should return:
    'US': 'USD',
    'CA': 'CAD'
  }
-*/
+ */
