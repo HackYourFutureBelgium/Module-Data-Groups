@@ -10,5 +10,6 @@ const recipe = {
   ingredients: ["olive oil", "tomatoes", "salt", "pepper"],
 };
 
+//recipe.ingredients.join('\n') joins the array elements into a single string with each ingredient separated by a newline, ensuring each ingredient appears on its own line in the output.
 console.log(`${recipe.title}\nserves ${recipe.serves}\ningredients:
 ${recipe.ingredients.join("\n")}`);
