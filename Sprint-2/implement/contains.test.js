@@ -16,11 +16,20 @@ as the object doesn't contains a key of 'c'
 // Given a contains function
 // When passed an object and a property name
 // Then it should return true if the object contains the property, false otherwise
+test("return true if the object contains the property, false otherwise", () => {
+  expect(contains({ a: 1, b: 2 }, "a")).toEqual(true);
+});
+test("return true if the object contains the property, false otherwise", () => {
+  expect(contains({ a: 1, b: 2 }, "c")).toEqual(false);
+});
 
 // Given an empty object
 // When passed to contains
 // Then it should return false
-test.todo("contains on empty object returns false");
+// test.todo("contains on empty object returns false");
+test("Given an empty object then it should return false", () => {
+  expect(contains({}, "a")).toEqual(false);
+});
 
 // Given an object with properties
 // When passed to contains with an existing property name
