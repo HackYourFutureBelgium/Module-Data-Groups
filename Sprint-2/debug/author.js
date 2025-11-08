@@ -1,5 +1,7 @@
 // Predict and explain first...
-
+/*
+  it doesn't work because we trying to iterate on a object not on a array.
+*/
 // This program attempts to log out all the property values in the object.
 // But it isn't working. Explain why first and then fix the problem
 
@@ -10,7 +12,12 @@ const author = {
   age: 40,
   alive: true,
 };
-
+/*
 for (const value of author) {
+  console.log(value);
+}
+*/
+
+for (const value of Object.values(author)) {
   console.log(value);
 }
