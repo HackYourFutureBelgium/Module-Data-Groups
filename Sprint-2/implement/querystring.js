@@ -6,11 +6,16 @@ function parseQueryString(queryString) {
   const keyValuePairs = queryString.split("&");
 
   for (const pair of keyValuePairs) {
-    const [key, value] = pair.split("=");
-    queryParams[key] = value;
+    if (!pair) continue;
+    const [key, ...value] = pair.split("=");
+
+    queryParams[key] = value.join("=");
   }
 
   return queryParams;
 }
 
 module.exports = parseQueryString;
+
+console.log(parseQueryString("equation=x=y+1"));
+console.log(parseQueryString("a=1&b=2"));
