@@ -1,33 +1,47 @@
 let setAlarmId = null;
+let isPaused = false;
+
 function setAlarm() {
   if (setAlarmId !== null) clearInterval(setAlarmId);
-  let timerCount = document.getElementById("alarmSet").value,
-    sec = timerCount % 60,
-    min = Math.floor((timerCount - sec) / 60);
-  document.getElementById("timeRemaining").innerHTML = `Time Remaining: ${min
-    .toString()
-    .padStart(2, "0")}:${sec.toString().padStart(2, "0")}`;
+
+  let timerCount = parseInt(document.getElementById("alarmSet").value);
+  let min = Math.floor(timerCount / 60);
+  let sec = timerCount % 60;
+
+  updateDisplay(sec, min);
 
   setAlarmId = setInterval(() => {
-    if (parseInt(sec) === 0) {
-      sec = 60;
-      min -= 1;
-    }
-    sec -= 1;
-    document.getElementById("timeRemaining").innerHTML = `Time Remaining: ${min
-      .toString()
-      .padStart(2, "0")}:${sec.toString().padStart(2, "0")}`;
-    if (min === 0 && sec === 0) {
+    if (isPaused) return;
+    if (sec === 0 && min === 0) {
+      clearInterval(setAlarmId);
+      setAlarmId = null;
       playAlarm();
-      setAlarm = null;
       document.body.style.backgroundColor = "orange";
-    } else {
-      document.body.style.backgroundColor = "white";
+      updateDisplay(sec, min);
+      return;
     }
+
+    if (sec === 0) {
+      min--;
+      sec = 59;
+    } else {
+      sec--;
+    }
+
+    document.body.style.backgroundColor = "white";
+    updateDisplay(sec, min);
   }, 1000);
-  setTimeout(function () {
-    clearInterval(setAlarmId);
-  }, timerCount * 1000);
+}
+
+function updateDisplay(sec, min) {
+  return (document.getElementById(
+    "timeRemaining"
+  ).textContent = `Time Remaining: ${min.toString().padStart(2, "0")}:${sec
+    .toString()
+    .padStart(2, "0")}`);
+}
+function togglePause() {
+  isPaused = !isPaused;
 }
 
 // DO NOT EDIT BELOW HERE
