@@ -3,7 +3,7 @@ let isPaused = false;
 
 function setAlarm() {
   if (setAlarmId !== null) clearInterval(setAlarmId);
-
+  isPaused = false;
   let timerCount = parseInt(document.getElementById("alarmSet").value);
   let min = Math.floor(timerCount / 60);
   let sec = timerCount % 60;
