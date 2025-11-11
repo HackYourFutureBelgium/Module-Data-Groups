@@ -1,3 +1,32 @@
+/*
+The code does three main things:
+When the page loads, it selects a random quote from the quotes array and displays it
+It allows clicking the "New quote" button to generate another random quote
+It uses the provided pickFromArray() function to select a random quote
+*/
+
+// Select the quote and author elements
+const quoteElement = document.getElementById('quote');
+const authorElement = document.getElementById('author');
+const newQuoteButton = document.getElementById('new-quote');
+
+// Function to display a random quote
+function displayRandomQuote() {
+  // Pick a random quote from the quotes array
+  const randomQuote = pickFromArray(quotes);
+
+  // Update the quote and author elements
+  quoteElement.textContent = randomQuote.quote;
+  authorElement.textContent = randomQuote.author;
+}
+
+// Display a random quote when the page loads
+document.addEventListener('DOMContentLoaded', displayRandomQuote);
+
+// Add event listener to the new quote button
+newQuoteButton.addEventListener('click', displayRandomQuote);
+
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
