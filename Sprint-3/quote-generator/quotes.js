@@ -1,3 +1,30 @@
+function displayQuote() {
+  let getQuoteInfo = pickFromArray(quotes);
+  document.getElementById("quote").textContent = getQuoteInfo.quote;
+  document.getElementById("author").textContent = getQuoteInfo.author;
+}
+let autoPlayInterval = null;
+function triggerAutoPlay() {
+  const toggleBtn = document.getElementById("toggle-switch");
+  if (autoPlayInterval === null) {
+    autoPlayInterval = setInterval(displayQuote, 60000);
+    toggleBtn.textContent = "auto-play:ON";
+  } else {
+    clearInterval(autoPlayInterval);
+    autoPlayInterval = null;
+    toggleBtn.textContent = "auto-play:OFF";
+  }
+}
+function setup() {
+  document.getElementById("new-quote").addEventListener("click", () => {
+    displayQuote();
+  });
+  displayQuote();
+  document.getElementById("toggle-switch").addEventListener("click", () => {
+    triggerAutoPlay();
+  });
+}
+window.onload = setup;
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
