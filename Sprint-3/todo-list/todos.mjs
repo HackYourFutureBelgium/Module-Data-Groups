@@ -27,3 +27,14 @@ export function toggleCompletedOnTask(todos, taskIndex) {
     todos[taskIndex].completed = !todos[taskIndex].completed;
   }
 }
+// Delete completed task
+export function deleteCompleted(todos) {
+  todos
+    .filter((todo) => todo.completed)
+    .forEach((todo) => {
+      const index = todos.indexOf(todo);
+      if (index > -1) {
+        todos.splice(index, 1);
+      }
+    });
+}
