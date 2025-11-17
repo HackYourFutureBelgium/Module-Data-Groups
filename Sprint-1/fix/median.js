@@ -6,9 +6,25 @@
 // or 'list' has mixed values (the function is expected to sort only numbers).
 
 function calculateMedian(list) {
-  const middleIndex = Math.floor(list.length / 2);
-  const median = list.splice(middleIndex, 1)[0];
-  return median;
+  if (Array.isArray(list)) {
+    const filteredArray = list.filter(
+      (item) => typeof item === "number" && !isNaN(item)
+    );
+    if (filteredArray.length !== 0) {
+      const middleIndex = Math.floor(filteredArray.length / 2);
+      const sortedArray = filteredArray.slice().sort((a, b) => a - b);
+
+      if (sortedArray.length % 2 === 0) {
+        return (sortedArray[middleIndex] + sortedArray[middleIndex - 1]) / 2;
+      } else {
+        return sortedArray[middleIndex];
+      }
+    } else {
+      return null;
+    }
+  } else {
+    return null;
+  }
 }
 
 module.exports = calculateMedian;
