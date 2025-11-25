@@ -1,1 +1,28 @@
 /** Write your CSS in here **/
+body {
+    background-color: rgb(242, 106, 106);
+}
+#carousel-img {
+    width: 745px;
+    height: 559px;
+    object-fit: cover; /* ensures the image covers the area without distortion */
+    display: block; /* removes any inline whitespace below image */
+    margin: 0 auto; /* center horizontally if needed */
+}
+
+#button-container {
+    display: flex;
+    justify-content: center; /* Justify in horizontal axis*/
+    gap: 10px;
+    margin-top: 20px;
+}
+
+.button {
+    background-color: bisque;
+    font-family: Impact, Haettenschweiler, 'Arial Narrow Bold', sans-serif
+    font-size: Verdana, Geneva, Tahoma, sans-serif
+    font-style: oblique;
+    border-radius: 8px;
+    padding: 10px 20px;
+    cursor: pointer;
+}
