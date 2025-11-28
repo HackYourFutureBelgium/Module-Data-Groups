@@ -1,6 +1,18 @@
 const createLookup = require("./lookup.js");
 
-test.todo("creates a country currency code lookup for multiple codes");
+test("creates a country currency code lookup for multiple codes", () => {
+  const input = [
+    ["US", "USD"],
+    ["CA", "CAD"],
+  ];
+  const currentOutput = createLookup(input);
+  const targetOutput = {
+    US: "USD",
+    CA: "CAD",
+  };
+
+  expect(currentOutput).toEqual(targetOutput);
+});
 
 /*
 
@@ -18,7 +30,7 @@ When
 Then
  - It should return an object where:
  - The keys are the country codes
- - The values are the corresponding currency codes
+ - The values are the correspondiSng currency codes
 
 Example
 Given: [['US', 'USD'], ['CA', 'CAD']]
