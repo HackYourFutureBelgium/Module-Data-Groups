@@ -1,3 +1,40 @@
+function pickRandomQuote() {
+  return pickFromArray(quotes);
+}
+
+function displayQuote() {
+  const randomQuote = pickRandomQuote();
+  console.log("Displaying Quote:", randomQuote);
+  document.getElementById("quote").innerText = randomQuote.quote;
+  document.getElementById("author").innerText = randomQuote.author;
+}
+
+let autoPlayInterval;
+
+function toggleAutoPlay() {
+  const autoPlayStatus = document.getElementById("auto-play-status");
+  const isChecked = document.getElementById("auto-play-toggle").checked;
+  if (isChecked) {
+    autoPlayStatus.innerText = "ON";
+
+    autoPlayInterval = setInterval(displayQuote, 5000);
+  } else {
+    autoPlayStatus.innerText = "OFF";
+
+    clearInterval(autoPlayInterval);
+  }
+}
+
+document.addEventListener("DOMContentLoaded", function () {
+  document.getElementById("new-quote").addEventListener("click", displayQuote);
+  document
+    .getElementById("auto-play-toggle")
+    .addEventListener("change", toggleAutoPlay);
+
+  // Initially display a quote
+  displayQuote();
+});
+
 // DO NOT EDIT BELOW HERE
 
 // pickFromArray is a function which will return one item, at
