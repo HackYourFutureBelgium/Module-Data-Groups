@@ -10,8 +10,8 @@
 */
 
 // Append a new task to todos[]
-export function addTask(todos, task, completed = false) {
-  todos.push({ task, completed });
+export function addTask(todos, task, completed = false, deadline = "") {
+  todos.push({ task, completed, deadline });
 }
 
 // Delete todos[taskIndex] if it exists
@@ -26,4 +26,10 @@ export function toggleCompletedOnTask(todos, taskIndex) {
   if (todos[taskIndex]) {
     todos[taskIndex].completed = !todos[taskIndex].completed;
   }
+}
+// this function delete all completed todos
+export function deleteCompleted(todos) {
+  const incompleteTodos = todos.filter((todo) => !todo.completed);
+  todos.length = 0;
+  todos.push(...incompleteTodos);
 }
