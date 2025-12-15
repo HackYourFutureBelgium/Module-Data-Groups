@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Image Carousel</title>
+    <script defer src="slideshow.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <label for="delay">Delay (ms):</label>
+    <input type="number" id="delay" value="2000" min="500" />
+
+    <img id="carousel-img" src="./assets/butterfly1.png" alt="butterfly-pic" />
+    <button type="button" id="backward-btn">Backwards</button>
+    <button type="button" id="forward-btn">Forward</button>
+    <button type="button" id="auto-forward">Auto-Forward</button>
+    <button type="button" id="auto-backward">Auto-Backward</button>
+    <button type="button" id="stop">Stop</button>
+  </body>
+</html>
