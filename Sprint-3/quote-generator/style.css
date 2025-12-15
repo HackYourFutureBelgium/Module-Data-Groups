@@ -1,1 +1,103 @@
-/** Write your CSS in here **/
+body {
+  font-family: "Roboto", sans-serif;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+  background: linear-gradient(135deg, #f7c5d6, #c6f7ff);
+  color: #333;
+}
+
+h1 {
+  color: #5e5e5e;
+  font-size: 3.5em;
+  margin-top: 40px;
+  font-weight: 600;
+  letter-spacing: 2px;
+}
+
+#quote-box {
+  background-color: #ffffff;
+  border-radius: 20px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+  padding: 40px;
+  max-width: 700px;
+  margin: 50px auto;
+  text-align: center;
+  color: #444;
+  transition: transform 0.3s ease-in-out, box-shadow 0.3s ease;
+}
+
+#quote-box:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2);
+}
+
+#quote {
+  font-size: 2.2em;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 30px;
+  font-style: italic;
+  line-height: 1.5;
+}
+
+#author {
+  font-size: 1.3em;
+  color: #888;
+  margin-top: 20px;
+  font-weight: 500;
+  letter-spacing: 1px;
+}
+
+button {
+  font-size: 1.2em;
+  padding: 15px 30px;
+  background-color: #ff7c84;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  margin-top: 30px;
+}
+
+button:hover {
+  background-color: #f6b0b8;
+  transform: translateY(-5px);
+}
+
+#auto-play-toggle {
+  margin-top: 20px;
+  width: 50px;
+  height: 25px;
+  border-radius: 15px;
+  background-color: #ddd;
+  position: relative;
+  transition: background-color 0.3s ease;
+}
+
+#auto-play-toggle:checked {
+  background-color: #4caf50;
+}
+
+#auto-play-status {
+  font-weight: bold;
+  margin-left: 10px;
+  font-size: 1.1em;
+  color: #333;
+  font-family: "Roboto", sans-serif;
+}
+
+.toggle-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin-top: 30px;
+}
+
+.container {
+  width: 100%;
+  max-width: 800px;
+  margin: 0 auto;
+  padding: 20px;
+}
