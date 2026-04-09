@@ -1,13 +1,15 @@
 // Refactor the implementation of includes to use a for...of loop
 
 function includes(list, target) {
-  for (let index = 0; index < list.length; index++) {
-    const element = list[index];
+  // don't need 'index' or 'list.length' anymore
+  // just say: "for every item of the list..."
+  for (const element of list) {
     if (element === target) {
-      return true;
+      return true; // Found it! Stop and return
     }
   }
-  return false;
+
+  return false; // Checked everything, found nothing
 }
 
 module.exports = includes;
