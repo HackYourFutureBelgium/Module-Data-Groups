@@ -13,8 +13,21 @@ const sum = require("./sum.js");
 // Given an empty array
 // When passed to the sum function
 // Then it should return 0
-test.todo("given an empty array, returns 0")
+test("given an empty array, returns 0", () => {
+    expect(sum([])).toBe(0);
+});
 
+test("sums up positive, negative and decimal numbers", () => {
+    expect(sum([10, -5, 2.5])).toBe(7.5);
+});
+
+test("ignores non-numeric values", () => {
+    expect(sum(["apple", 11, null, 21,])).toBe(32)
+});
+
+test("returns 0 for an array with only non-numbers", () => {
+    expect(sum(["a", "b"])).toBe(0);
+});
 // Given an array with just one number
 // When passed to the sum function
 // Then it should return that number

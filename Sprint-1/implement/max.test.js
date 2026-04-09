@@ -16,7 +16,22 @@ const findMax = require("./max.js");
 // When passed to the max function
 // Then it should return -Infinity
 // Delete this test.todo and replace it with a test.
-test.todo("given an empty array, returns -Infinity");
+
+test("given an empty arra, returns -Infinity", () => {
+    expect(findMax([])).toBe(-Infinity);
+});
+
+test("given an array with one number, returns that number", () => {
+    expect(findMax([42])).toBe(42);
+});
+
+test("returns the largest number (closest to zero) for negative numbers", () => {
+    expect(findMax([-21, -5, -121])).toBe(-5);
+});
+
+test("ignores non-number values", () => {
+    expect(findMax(["apple", 10, null, 50, "orange"])).toBe(50);
+});
 
 // Given an array with one number
 // When passed to the max function

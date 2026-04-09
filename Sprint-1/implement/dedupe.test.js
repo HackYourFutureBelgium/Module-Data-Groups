@@ -18,6 +18,17 @@ E.g. dedupe([1, 2, 1]) target output: [1, 2]
 // Then it should return an empty array
 test.todo("given an empty array, it returns an empty array");
 
+test("returns an empty array for empty input", () => {
+    expect(dedupe([])).toEqual([]);
+});
+
+test("removes duplicates from numbers and strings", () => {
+    expect(dedupe([1, 1, "b", "b", 2])).toEqual([1, "b", 2]);
+});
+
+test("preserves the first occurrence", () => {
+    expect(dedupe(["first", "second", "first"])).toEqual(["first", "second" ]);
+});
 // Given an array with no duplicates
 // When passed to the dedupe function
 // Then it should return a copy of the original array
