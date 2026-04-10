@@ -10,3 +10,22 @@ test("parses querystring values containing =", () => {
     "equation": "x=y+1",
   });
 });
+
+test("handles keys without values", () => {
+  expect(parseQueryString("name")).toEqual({ name: ""});
+});
+
+test("handles empty values", () => {
+  expect(parseQueryString("name=")).toEqual({ name: "" });
+});
+
+test("parses simple query string", () => {
+  expect(parseQueryString("name=John&age=30")).toEqual({
+    name: "John",
+    age: "30",
+  });
+});
+
+test("returns empty objects for empty strings", () => {
+  expect(parseQueryString("")).toEqual({});
+});

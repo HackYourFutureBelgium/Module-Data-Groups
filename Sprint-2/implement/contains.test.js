@@ -1,5 +1,28 @@
 const contains = require("./contains.js");
 
+test ("returns false for empty object", () => {
+    expect(contains({}, 'a')).toBe(false);
+});
+
+test("returns true when property exists", () => {
+    expect(contains({a: 1,  b: 2}, 'a')).toBe(true);
+    expect(contains({name: 'John'}, 'name')).toBe(true);
+});
+
+test("returns false when property doesn't exist", () => {
+    expect(contains({a: 1, b: 2}, 'c')).toBe(false);
+    expect(contains({x: 10}, 'y')).toBe(false);
+});
+
+test("returns false for invalid input (array)", () => {
+    expect(contains([1, 2, 3], '0')).toBe(false);
+});
+
+test("returns false for null or undefined", () => {
+    expect(contains(null, 'a')).toBe(false);
+    expect(contains(undefined, 'a')).toBe(false);
+});
+
 /*
 Implement a function called contains that checks an object contains a
 particular property
@@ -20,7 +43,6 @@ as the object doesn't contains a key of 'c'
 // Given an empty object
 // When passed to contains
 // Then it should return false
-test.todo("contains on empty object returns false");
 
 // Given an object with properties
 // When passed to contains with an existing property name
