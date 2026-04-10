@@ -1,4 +1,8 @@
 // Predict and explain first...
+// for...of loop
+// designed for arrays
+// doesn't work with objects
+// objects in JS are not iterable
 
 // This program attempts to log out all the property values in the object.
 // But it isn't working. Explain why first and then fix the problem
@@ -11,6 +15,6 @@ const author = {
   alive: true,
 };
 
-for (const value of author) {
-  console.log(value);
+for (const value of Object.values(author)) {
+  console.log (value);
 }
