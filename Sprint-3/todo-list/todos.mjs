@@ -11,19 +11,32 @@
 
 // Append a new task to todos[]
 export function addTask(todos, task, completed = false) {
-  todos.push({ task, completed });
+    todos.push({ task, completed });
 }
 
 // Delete todos[taskIndex] if it exists
 export function deleteTask(todos, taskIndex) {
-  if (todos[taskIndex]) {
-    todos.splice(taskIndex, 1);
-  }
+    if (todos[taskIndex]) {
+        todos.splice(taskIndex, 1);
+    }
 }
 
 // Toggle the "completed" property of todos[taskIndex] if the task exists.
 export function toggleCompletedOnTask(todos, taskIndex) {
-  if (todos[taskIndex]) {
-    todos[taskIndex].completed = !todos[taskIndex].completed;
-  }
+    if (todos[taskIndex]) {
+        todos[taskIndex].completed = !todos[taskIndex].completed;
+    }
+}
+
+export function deleteCompleted(todos) {
+    const todosNotDone = []; // Empty array to put the not done tasks
+    for (let i = 0; i < todos.length; i++) {
+        // Looping in the array to find
+        if (todos[i].completed === false) {
+            // the tasks that are not yet done
+            todosNotDone.push(todos[i]); // and add them in out empty array
+        }
+    }
+    todos.length = 0; // Clears our original array of tasks
+    todos.push(...todosNotDone); // Push all the content of the not done array one by one to the previously cleared array
 }
