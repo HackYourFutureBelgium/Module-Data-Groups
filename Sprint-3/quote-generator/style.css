@@ -1,1 +1,59 @@
 /** Write your CSS in here **/
+body {
+  font-family: 'Georgia', serif;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 20px;
+  text-align: center;
+  background-color: #f5f5f5;
+}
+
+h1 {
+  color: #333;
+  margin-bottom: 30px;
+}
+
+#quote {
+  font-size: 24px;
+  font-style: italic;
+  color: #555;
+  margin: 20px 0;
+  line-height: 1.6;
+}
+
+#quote::before {
+  content: '"';
+  font-size: 48px;
+  color: #ddd;
+}
+
+#quote::after {
+  content: '"';
+  font-size: 48px;
+  color: #ddd;
+}
+
+#author {
+  font-size: 18px;
+  color: #777;
+  margin-bottom: 30px;
+}
+
+#author::before {
+  content: '— ';
+}
+
+button {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 30px;
+  font-size: 16px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+button:hover {
+  background-color: #45a049;
+}

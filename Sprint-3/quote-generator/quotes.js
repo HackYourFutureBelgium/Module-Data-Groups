@@ -490,4 +490,33 @@ const quotes = [
   },
 ];
 
-// call pickFromArray with the quotes array to check you get a random quote
+// QUOTE generator code
+
+// 1. func: get random quote
+function getRandomQuote() {
+  // random index from 0 to (quotes.length -1)
+  const randomIndex = Math.floor(Math.random() * quotes.length);
+
+  // return quotes object
+  return quotes[randomIndex]
+}
+
+// 2. func: display object on page
+function displayQuote(quoteObject) {
+  // find DOM elements
+  const quoteElement = document.getElementById("quote");
+  const authorElement = document.getElementById("author");
+
+  // reload text
+  quoteElement.textContent = quoteObject.quote;
+  authorElement.textContent = quoteObject.author;
+}
+
+// 3. page load -> show random quote
+displayQuote(getRandomQuote());
+
+// 4. reload button -> show new quote
+const button = document.getElementById("new-quote");
+button.addEventListener("click", () => {
+  displayQuote(getRandomQuote());
+});
