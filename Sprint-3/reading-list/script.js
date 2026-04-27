@@ -21,3 +21,36 @@ const books = [
   },
 ];
 
+// reading list code
+
+// 1. find the <ul> element
+const readingList = document.getElementById("reading-list");
+
+// 2. loop through each book
+books.forEach((book) => {
+  // 3. create elements
+  const li = document.createElement("li");
+  const h2 = document.createElement("h2");
+  const p = document.createElement("p");
+  const img = document.createElement("img");
+
+  // 4. set content
+h2.textContent = book.title;
+p.textContent = book.author;
+img.src = book.bookCoverImage;
+
+// 5. set background color based on read status 
+if (book.alreadyRead) {
+  li.style.backgroundColor = "green";
+} else {
+  li.style.backgroundColor = "red";
+}
+
+// 6. append elements to <li>
+li.appendChild(h2);
+li.appendChild(p);
+li.appendChild(img);
+
+// 7. append li to ul
+readingList.appendChild(li);
+});
