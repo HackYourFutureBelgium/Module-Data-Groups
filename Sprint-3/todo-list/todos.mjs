@@ -27,3 +27,8 @@ export function toggleCompletedOnTask(todos, taskIndex) {
     todos[taskIndex].completed = !todos[taskIndex].completed;
   }
 }
+
+export function deleteCompleted(todos) {
+  const remaining = todos.filter(todo => !todo.completed);
+  todos.splice(0, todos.length, ...remaining);
+}
