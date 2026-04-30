@@ -130,3 +130,30 @@ describe("toggleCompletedOnTask()", () => {
   });
 });
 
+describe("deleteCompleted()", () => {
+  test("Delete all completed tasks", () => {
+    const todos = createMockTodos();
+    Todos.deleteCompleted(todos);
+    expect(todos).toHaveLength(2);
+    expect(todos[0].task).toEqual("Task 2 description");
+    expect(todos[1].task).toEqual("Task 4 description");
+  });
+
+  test("Does nothing when no task are completed", () => {
+    const todos = [
+      {task: "A", completed: false},
+      {task: "B", completed: false},
+    ];
+    Todos.deleteCompleted(todos);
+    expect(todos).toHaveLength(2);
+  });
+
+  test("Empties the list when all tasks are completed", () => {
+    const todos = [
+      {task: "A", completed: true},
+      {task: "B", completed: true},
+    ];
+    Todos.deleteCompleted(todos);
+    expect(todos).toHaveLength(0);
+  });
+});
