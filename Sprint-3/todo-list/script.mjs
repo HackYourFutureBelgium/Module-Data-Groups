@@ -6,6 +6,7 @@ const todos = [];
 
 // Set up tasks to be performed once on page load
 window.addEventListener("load", () => {
+  document.getElementById("delete-completed-btn").addEventListener("click", deleteCompletedTasks);
   document.getElementById("add-task-btn").addEventListener("click", addNewTodo);
 
   // Populate sample data
@@ -73,4 +74,9 @@ function createListItem(todo, index) {
   });
 
   return li;
+}
+
+function deleteCompletedTasks() {
+  Todos.deleteCompleted(todos);
+  render();
 }
